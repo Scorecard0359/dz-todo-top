@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пироги</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: rgb(234, 233, 255);
+}
+
+h1 {
+    font-style: italic;
+}
+
+h1, li, .submit {
+    margin: 20px;
+}
+
+.container {
+    margin: 30px auto;
+    width: fit-content;
+}
+
+.check {
+    width: 20px;
+    height: 20px;
+}
+
+li {
+    font-size: 18px;
+}
+
+.delete {
+    border-radius: 100%;
+    font-weight: bold;
+    padding: 0 5px;
+    font-size: 18px;
+    background-color: red;
+    display: none;
+    border: 2px dashed black;
+    color: white;
+}
+
+.delete.show {
+    display: inline-block;
+}
+
+.itemText {
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+.itemText.crossed {
+    text-decoration: line-through;
+    font-weight: normal;
+    font-style: italic;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Список дел</h1>
+        <div class="submit">
+            <input id="new_item" type="text">
+            <button id="append_name">Добавить</button>
+        </div>
+        <div class="list-container">
+            <ol id="todo_list"></ol>
+        </div>
+    </div>
+    <script>
+let todoList = document.getElementById("todo_list");
+let count = 0;
+
+append_name.onclick = function() {
+    let newItemText = document.getElementById("new_item").value;
+    if (newItemText) {
+        count++
+        let newItem = document.createElement("li");
+
+        newItem.id = `item${count}`;
+        newItem.innerHTML = `<input class="check" type="checkbox" onclick="showDel(${count})"><span class="itemText">${newItemText}</span><button class="delete" onclick="deleteItem(${count})">X</button>`;
+        todoList.append(newItem);
+    } else {
+        alert("Текстовое поле пустое.");
+    }
+}
+
+function deleteItem(item) {
+    let confirmDel = confirm("Вы действительно хотите удалить данную задачу?");
+    if (confirmDel) {
+        document.getElementById(`item${item}`).remove();
+    }
+}
+
+function showDel(item) {
+    let itemn = document.querySelector(`#item${item}`);
+    let text = itemn.querySelector(`.itemText`);
+
+    let button = itemn.querySelector(`.delete`);
+    button.classList.toggle("show");
+    text.classList.toggle("crossed");
+}
+    </script>
+</body>
+</html>
